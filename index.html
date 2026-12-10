@@ -2,60 +2,83 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nouha Khuildi — Ingénieure logiciel, QA & IA</title>
-<meta name="description" content="Portfolio de Nouha Khuildi : plateformes de test automatisé, IA générative et qualité logicielle.">
+<meta name="description" content="Portfolio de Nouha Khuildi : plateformes de test automatisé par IA, qualité logicielle et automatisation.">
 <style>
-:root{--bg:#eef0f7;--ink:#14162b;--mut:#5a5f7a;--acc:#5b3df5;--ok:#35d07f;--panel:#14162b;--line:#d5d8e8}
+:root{--bg:#090b1c;--ink:#e8eaff;--mut:#98a0c8;--acc:#7c5cff;--ai:#2fd4ff;--ok:#38e08c;--bad:#ff5c7a;--card:#12152e;--line:#252a52}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-h1,h2,h3{font-family:Georgia,'Iowan Old Style',serif;line-height:1.1;font-weight:700}
-a{color:var(--acc)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(500px circle at var(--mx,50%) var(--my,20%),#7c5cff26,transparent 70%)}
+h1,h2,h3{font-family:Georgia,'Iowan Old Style',serif;line-height:1.1}
+a{color:var(--ai)}
+:focus-visible{outline:3px solid var(--ai);outline-offset:3px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
 nav{display:flex;justify-content:space-between;padding:20px 0;font-size:15px}
-nav a{color:var(--ink);text-decoration:none;margin-left:18px}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:36px 0 70px}
-.hero h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.02em}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px;opacity:.8}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding:30px 0 50px}
+.hero h1{font-size:clamp(36px,5.6vw,60px);letter-spacing:-.02em}
 .hero p{color:var(--mut);margin-top:18px;max-width:46ch}
-.cta{display:inline-block;margin-top:24px;background:var(--acc);color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;border:0;font-size:16px;cursor:pointer}
-.term{background:var(--panel);color:#d9dcf5;border-radius:14px;padding:18px;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;min-height:290px;box-shadow:0 20px 50px -20px #14162b88}
-.term .ok{color:var(--ok)}.term .dim{color:#7b80a6}
-.term b{color:#fff}
-section{padding:56px 0;border-top:1px solid var(--line)}
-section h2{font-size:clamp(28px,4vw,40px);margin-bottom:26px}
-.proj{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
-.proj h3{font-size:24px}.proj p{color:var(--mut);grid-column:1}
-.proj small{color:var(--mut);grid-column:1}
-.score{grid-row:1/4;grid-column:2;text-align:right;font:700 40px Georgia,serif;color:var(--acc)}
-.score span{display:block;font:13px system-ui;color:var(--mut)}
-.chat,.form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;max-width:640px}
-#log{min-height:120px;max-height:300px;overflow:auto;margin-bottom:12px}
-#log p{margin:8px 0;padding:9px 13px;border-radius:12px;background:var(--bg);width:fit-content;max-width:90%}
-#log p.me{background:var(--acc);color:#fff;margin-left:auto}
-input,textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:#fff}
-.row{display:flex;gap:8px}.row input{margin:0}
-.row button,.form button{margin:0}
+.cta{display:inline-block;margin-top:22px;background:linear-gradient(120deg,var(--acc),#4f7bff);color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;border:0;font-size:16px;cursor:pointer;box-shadow:0 8px 30px -8px var(--acc)}
+.cta.ghost{background:none;border:1px solid var(--line);box-shadow:none;margin-left:8px}
+.term{background:#060818;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font:13.5px/1.75 ui-monospace,Menlo,Consolas,monospace;min-height:320px;box-shadow:0 0 60px -20px var(--acc)}
+.term .ok{color:var(--ok)}.term .bad{color:var(--bad)}.term .ai{color:var(--ai)}.term .dim{color:#6c739c}.term b{color:#fff}
+.term i{display:inline-block;width:8px;height:15px;background:var(--ai);vertical-align:-2px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 40px}
+.pipe div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card);animation:gl 6s infinite;font-size:15px}
+.pipe div:nth-child(2){animation-delay:1.5s}.pipe div:nth-child(3){animation-delay:3s}.pipe div:nth-child(4){animation-delay:4.5s}
+.pipe small{display:block;color:var(--mut)}
+@keyframes gl{0%,25%,100%{border-color:var(--line);box-shadow:none}8%,18%{border-color:var(--ai);box-shadow:0 0 24px -6px var(--ai)}}
+section{padding:54px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(28px,4vw,40px);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;transition:transform .15s,border-color .2s;transform:perspective(800px) rotateX(var(--rx,0)) rotateY(var(--ry,0))}
+.proj:hover{border-color:var(--acc)}
+.proj h3{font-size:22px}.proj p{color:var(--mut);grid-column:1/-1;font-size:15.5px}
+.proj small{color:var(--ai);grid-column:1/-1;font-size:13.5px}
+.proj details{grid-column:1/-1;font:13px/1.7 ui-monospace,Menlo,monospace;color:#c9cdf5}
+.proj summary{cursor:pointer;color:var(--acc);font-family:system-ui;font-size:14px}
+.proj details span{display:block;color:var(--ok)}
+.score{position:relative;width:70px;height:70px;grid-row:1;grid-column:2}
+.score svg{transform:rotate(-90deg)}
+.score b{position:absolute;inset:0;display:grid;place-items:center;font:700 18px Georgia,serif}
+.note{color:var(--mut);font-size:13px;margin-top:12px}
+.chat,.form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:680px}
+#log{min-height:140px;max-height:340px;overflow:auto;margin-bottom:12px}
+#log p{margin:8px 0;padding:9px 13px;border-radius:12px;background:#1b1f40;width:fit-content;max-width:92%;white-space:pre-line}
+#log p.me{background:var(--acc);margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer;font:14px system-ui}
+.chips button:hover{border-color:var(--ai)}
+input,textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:#0b0e26;color:var(--ink)}
+.row{display:flex;gap:8px}.row input{margin:0}.row .cta{margin:0}
 footer{padding:36px 0;color:var(--mut);font-size:14px}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.score{font-size:30px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.pipe{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pipe div,.term i{animation:none}.proj{transform:none!important}}
 </style></head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
 <div class="wrap">
 <nav><b>Nouha Khuildi</b><div><a href="#projets">Projets</a><a href="#assistant">Assistant</a><a href="#contact">Contact</a></div></nav>
 <header class="hero">
  <div><h1>Je construis les outils qui testent les logiciels des autres.</h1>
- <p>Étudiante en 5e année d'ingénierie logicielle à TEK-UP. J'ai conçu NeoQalyx, une plateforme qui génère des tests avec l'IA et les exécute avec Playwright.</p>
- <a class="cta" href="#contact">Me contacter</a></div>
- <div class="term" id="term" aria-label="Suite de tests de ce site" role="img"></div>
+ <p>Étudiante en 5e année d'ingénierie logicielle à TEK-UP. J'ai conçu NeoQalyx : une plateforme qui génère des tests avec l'IA et les exécute avec Playwright.</p>
+ <a class="cta" href="#contact">Me contacter</a><button class="cta ghost" id="rerun" type="button">Relancer les tests</button></div>
+ <div class="term" id="term" aria-label="Suite de tests de ce site avec auto-réparation par IA" role="img"></div>
 </header>
+<div class="pipe" aria-label="Pipeline NeoQalyx"><div>Import<small>projet depuis une URL</small></div><div>Génération<small>cas de test par IA</small></div><div>Exécution<small>Playwright</small></div><div>Rapport<small>Quality Score</small></div></div>
 <section id="projets"><h2>Projets, notés comme des releases</h2>
- <div class="proj"><h3>NeoQalyx</h3><p>Importe un projet depuis une URL, génère les cas de test avec l'IA, les exécute avec Playwright.</p><small>React · Node.js · PostgreSQL · Docker · CrewAI · n8n</small><div class="score" data-s="96"><span>Quality Score</span>0</div></div>
- <div class="proj"><h3>ReleaseGuard AI</h3><p>Analyse des dépôts GitHub/GitLab, tests E2E assistés par IA, Quality Gate pour contrôler les releases.</p><small>Django REST · React · Playwright · GitLab CI</small><div class="score" data-s="94"><span>Quality Score</span>0</div></div>
- <div class="proj"><h3>LogGuard AI</h3><p>Détecte les anomalies dans les logs avec un modèle hybride CNN-LSTM et garde l'historique des analyses.</p><small>React · FastAPI · TensorFlow/Keras · PostgreSQL</small><div class="score" data-s="91"><span>Quality Score</span>0</div></div>
- <div class="proj"><h3>RescuAI</h3><p>Détection et gestion des catastrophes naturelles, réclamations en temps réel et application mobile d'alertes.</p><small>Angular · Spring Boot · Flutter · MySQL</small><div class="score" data-s="89"><span>Quality Score</span>0</div></div>
- <div class="proj"><h3>Gestion immobilière ISO/IEC 25010</h3><p>Tests unitaires, API, E2E, performance et sécurité, avec matrice de traçabilité.</p><small>FastAPI · pytest · Newman · Locust · OWASP ZAP · SonarQube</small><div class="score" data-s="93"><span>Quality Score</span>0</div></div>
+<div class="grid">
+ <article class="proj"><h3>NeoQalyx</h3><div class="score" data-s="96"></div><p>Importe un projet depuis une URL, génère les cas de test avec l'IA et les exécute avec Playwright.</p><small>React · Node.js · PostgreSQL · Docker · CrewAI · n8n</small><details><summary>Voir le rapport de test</summary><span>✓ import du projet depuis une URL</span><span>✓ génération des cas de test par IA</span><span>✓ exécution Playwright</span></details></article>
+ <article class="proj"><h3>ReleaseGuard AI</h3><div class="score" data-s="94"></div><p>Analyse des dépôts GitHub/GitLab, tests E2E assistés par IA, Quality Gate pour contrôler les releases.</p><small>Django REST · React · Playwright · GitLab CI</small><details><summary>Voir le rapport de test</summary><span>✓ analyse du dépôt</span><span>✓ tests E2E générés par LLM</span><span>✓ Quality Score et Quality Gate</span></details></article>
+ <article class="proj"><h3>LogGuard AI</h3><div class="score" data-s="91"></div><p>Détecte les anomalies dans les logs avec un modèle hybride CNN-LSTM et garde l'historique des analyses.</p><small>React · FastAPI · TensorFlow/Keras · PostgreSQL</small><details><summary>Voir le rapport de test</summary><span>✓ analyse des logs</span><span>✓ détection CNN-LSTM</span><span>✓ historisation des résultats</span></details></article>
+ <article class="proj"><h3>RescuAI</h3><div class="score" data-s="89"></div><p>Détection et gestion des catastrophes naturelles, réclamations en temps réel et application mobile d'alertes.</p><small>Angular · Spring Boot · Flutter · MySQL</small><details><summary>Voir le rapport de test</summary><span>✓ détection par IA</span><span>✓ réclamations en temps réel</span><span>✓ alertes sur mobile</span></details></article>
+ <article class="proj"><h3>Gestion immobilière ISO 25010</h3><div class="score" data-s="93"></div><p>Tests unitaires, API, E2E, performance et sécurité, avec matrice de traçabilité.</p><small>FastAPI · pytest · Newman · Locust · OWASP ZAP · SonarQube</small><details><summary>Voir le rapport de test</summary><span>✓ pytest et Postman/Newman</span><span>✓ Playwright et Locust</span><span>✓ OWASP ZAP et SonarQube</span></details></article>
+</div><p class="note">Les Quality Scores sont illustratifs.</p>
 </section>
 <section id="assistant"><h2>Posez une question à mon assistant</h2>
- <div class="chat"><div id="log" aria-live="polite"><p>Bonjour ! Posez-moi une question sur le parcours de Nouha, ou collez une offre pour obtenir un pitch sur mesure.</p></div>
+ <div class="chat"><div id="log" aria-live="polite"><p>Bonjour ! Je réponds sur le parcours de Nouha. Collez une offre d'emploi pour obtenir un pitch sur mesure.</p></div>
+ <div class="chips" id="chips"></div>
  <form class="row" id="cf"><input id="q" placeholder="Ex. Quelle est son expérience en tests ?" aria-label="Votre question" required><button class="cta" type="submit">Envoyer</button></form></div>
 </section>
 <section id="contact"><h2>Recruteur ? Écrivez-moi.</h2>
@@ -65,23 +88,69 @@ footer{padding:36px 0;color:var(--mut);font-size:14px}
 <footer>nouhakhuildi5@gmail.com · Tunis, Aouina</footer>
 </div>
 <script>
-// À renseigner après import des workflows n8n :
 var HOOK_CONTACT="", HOOK_PITCH="";
-const T=[["Playwright","ouverture du site","ok"],["Accessibilité","contraste et clavier","ok"],["Responsive","mobile 375px","ok"],["Automatisation 1","alerte recruteur","ok"],["Automatisation 2","assistant IA","ok"]];
-const term=document.getElementById("term");let i=0;
-term.innerHTML='<span class="dim">$ npx playwright test portfolio.spec.ts</span><br>';
-function step(){if(i<T.length){term.innerHTML+=`<span class="ok">✓</span> ${T[i][0]} <span class="dim">${T[i][1]}</span><br>`;i++;setTimeout(step,i==1?700:550)}
- else term.innerHTML+='<br><b>5 passed</b> <span class="dim">(2.1s)</span><br><span class="ok">Quality Gate : réussi</span>'}
-if(matchMedia("(prefers-reduced-motion:reduce)").matches){i=T.length;term.innerHTML+=T.map(t=>`<span class="ok">✓</span> ${t[0]} <span class="dim">${t[1]}</span><br>`).join("");step()}else setTimeout(step,600);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,n=+el.dataset.s,s=el.firstChild;let v=0;const t=setInterval(()=>{v+=2;if(v>=n){v=n;clearInterval(t)}el.lastChild.textContent=v},20)}),{threshold:.6});
-document.querySelectorAll(".score").forEach(el=>{el.append("0");io.observe(el)});
-const log=document.getElementById("log");
-function add(t,c){const p=document.createElement("p");p.textContent=t;if(c)p.className=c;log.append(p);log.scrollTop=log.scrollHeight}
-document.getElementById("cf").onsubmit=async e=>{e.preventDefault();const q=document.getElementById("q");const v=q.value.trim();if(!v)return;add(v,"me");q.value="";
- if(!HOOK_PITCH){add("L'assistant n'est pas encore connecté. Écrivez à nouhakhuildi5@gmail.com.");return}
- try{const r=await fetch(HOOK_PITCH,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:v})});add((await r.json()).answer)}catch{add("Service indisponible, réessayez dans un instant.")}};
-document.getElementById("mf").onsubmit=async e=>{e.preventDefault();const st=document.getElementById("st");
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const $=id=>document.getElementById(id), sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* fond réseau de neurones */
+(function(){const c=$("bg"),x=c.getContext("2d");let W,H,N=[],m={x:-999,y:-999};
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight;N=Array.from({length:W<700?28:60},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+rs();addEventListener("resize",rs);
+addEventListener("pointermove",e=>{m.x=e.clientX;m.y=e.clientY;document.body.style.setProperty("--mx",e.clientX+"px");document.body.style.setProperty("--my",e.clientY+"px")});
+function f(){x.clearRect(0,0,W,H);for(const a of N){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;x.fillStyle="#7c5cff";x.fillRect(a.x,a.y,2,2)}
+for(let i=0;i<N.length;i++){for(let j=i+1;j<N.length;j++){const d=Math.hypot(N[i].x-N[j].x,N[i].y-N[j].y);if(d<120){x.strokeStyle=`rgba(124,92,255,${.22*(1-d/120)})`;x.beginPath();x.moveTo(N[i].x,N[i].y);x.lineTo(N[j].x,N[j].y);x.stroke()}}
+const d=Math.hypot(N[i].x-m.x,N[i].y-m.y);if(d<160){x.strokeStyle=`rgba(47,212,255,${.5*(1-d/160)})`;x.beginPath();x.moveTo(N[i].x,N[i].y);x.lineTo(m.x,m.y);x.stroke()}}
+requestAnimationFrame(f)}
+if(RM){x.fillStyle="#7c5cff55";N.forEach(a=>x.fillRect(a.x,a.y,2,2))}else f()})();
+/* terminal : tests avec auto-réparation IA */
+const term=$("term");let run=0;
+const S=[["ok","✓","Ouverture du site"],["ok","✓","Responsive mobile 375px"],["bad","✗","Clic sur #btn-contact : sélecteur introuvable"],["ai","⟳","IA auto-réparation : #btn-contact → [data-cta=\"contact\"]"],["ok","✓","Clic sur [data-cta=\"contact\"]"],["ok","✓","L'assistant répond correctement"],["ok","✓","Alerte recruteur envoyée"]];
+async function go(){const id=++run;term.innerHTML='<span class="dim">$ npx playwright test portfolio.spec.ts</span><br>';
+ for(const s of S){if(!RM)await sleep(s[0]=="ai"?900:520);if(id!=run)return;term.innerHTML+=`<span class="${s[0]}">${s[1]}</span> ${s[2]}<br>`}
+ if(!RM)await sleep(500);if(id!=run)return;
+ term.innerHTML+='<br><b>6 passed</b> · <span class="ai">1 auto-réparé</span><br><span class="ok">Quality Gate : réussi</span> <i></i>'}
+$("rerun").onclick=go;go();
+/* scores + inclinaison des cartes */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,n=+el.dataset.s,c=el.querySelector("circle:last-child"),b=el.querySelector("b");let v=0;const t=setInterval(()=>{v=Math.min(n,v+(RM?n:2));b.textContent=v;c.style.strokeDashoffset=214*(1-v/100);if(v>=n)clearInterval(t)},18)}),{threshold:.5});
+document.querySelectorAll(".score").forEach(el=>{el.innerHTML='<svg width="70" height="70"><circle cx="35" cy="35" r="34" fill="none" stroke="#252a52" stroke-width="4"/><circle cx="35" cy="35" r="34" fill="none" stroke="#38e08c" stroke-width="4" stroke-linecap="round" stroke-dasharray="214" stroke-dashoffset="214"/></svg><b>0</b>';io.observe(el)});
+if(!RM)document.querySelectorAll(".proj").forEach(p=>{p.onpointermove=e=>{const r=p.getBoundingClientRect();p.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*8+"deg");p.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*8+"deg")};p.onpointerleave=()=>{p.style.setProperty("--rx","0deg");p.style.setProperty("--ry","0deg")}});
+/* assistant : base de connaissances locale + LLM optionnel */
+const n=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const KB=[
+{k:["bonjour","salut","hello","coucou"],a:"Bonjour ! Posez-moi une question sur le parcours, les projets ou les compétences de Nouha."},
+{k:["experience","parcours","travail","carriere","profil"],a:"Nouha a réalisé 4 stages et un projet de fin d'études :\n• Stage d'été chez NeoSkuif Technologies (06/2026–08/2026) : plateforme web d'automatisation des tests logiciels.\n• PFE chez Sierra Bravo Intelligence (02/2024–05/2024) : site e-commerce de vêtements.\n• Stage chez Webup (01/2023–02/2023) : application de gestion des plannings d'événements.\n• Stage au Centre d'Exploitation Financière du Kef (01/2022–02/2022)."},
+{k:["neoskuif","stage","ete","stagiaire","internship"],a:"Pendant son stage d'été chez NeoSkuif Technologies (06/2026–08/2026), Nouha a développé NeoQalyx, une plateforme web d'automatisation des tests logiciels."},
+{k:["neoqalyx"],a:"NeoQalyx importe un projet depuis une URL, génère automatiquement des cas de test grâce à l'IA et les exécute avec Playwright. Stack : React.js, Node.js, Express.js, PostgreSQL, Docker, Playwright, CrewAI, OpenRouter et n8n."},
+{k:["releaseguard","quality gate","quality score","release"],a:"ReleaseGuard AI est une plateforme d'assurance qualité : analyse des dépôts GitHub/GitLab, génération de tests E2E assistée par IA et contrôle des releases via un Quality Score et un Quality Gate. Stack : Django, Django REST Framework, React, Playwright, TypeScript, GitLab CI, GitHub Actions."},
+{k:["logguard","log","anomalie","cnn","lstm"],a:"LogGuard AI détecte automatiquement les anomalies dans les logs avec un modèle hybride CNN-LSTM, avec visualisation et historisation des résultats. Stack : React, FastAPI, Python, TensorFlow/Keras, PostgreSQL, Docker."},
+{k:["rescuai","catastrophe","flutter","mobile"],a:"RescuAI est une plateforme de détection et de gestion des catastrophes naturelles, avec IA, système de réclamation en temps réel et application mobile d'alertes. Stack : Angular, Spring Boot, MySQL, Python, Flutter."},
+{k:["immobilier","iso","25010","traçabilite","tracabilite"],a:"Projet académique ISO/IEC 25010 : application web de gestion immobilière avec une stratégie de tests multi-couches (unitaires, API, E2E, performance, sécurité) et une matrice de traçabilité. Outils : pytest, Postman/Newman, Playwright, Locust, OWASP ZAP, SonarQube."},
+{k:["projet","projets","realise","portfolio"],a:"Projets principaux : NeoQalyx (tests générés par IA), ReleaseGuard AI (QA et Quality Gate), LogGuard AI (anomalies dans les logs), RescuAI (catastrophes naturelles), une application de gestion immobilière testée selon l'ISO/IEC 25010 et un projet Big Data d'analyse des ventes avec Power BI. Demandez-moi le détail de l'un d'eux."},
+{k:["test","tests","qa","qualite","playwright","pytest","automatisation","locust","zap","sonarqube","postman"],a:"Côté tests et qualité, Nouha utilise Playwright, pytest, Postman/Newman, Locust (performance), OWASP ZAP (sécurité) et SonarQube, avec l'ISO/IEC 25010 comme référentiel. Elle a conçu NeoQalyx et ReleaseGuard AI, deux plateformes d'automatisation QA."},
+{k:["ia","intelligence","llm","machine","deep","tensorflow","keras","crewai","openrouter","generative"],a:"En IA, Nouha travaille avec le Machine Learning et le Deep Learning (TensorFlow, Keras, CNN-LSTM), les LLM, CrewAI, OpenRouter et l'IA générative. Elle a appliqué ces outils dans NeoQalyx, ReleaseGuard AI et LogGuard AI."},
+{k:["langage","langages","programmation","python","java","php","javascript","typescript","c++","c#"],a:"Langages : PHP, Python, Java, C++, C#, JavaScript et TypeScript."},
+{k:["framework","react","angular","node","django","fastapi","spring","laravel","symfony","frontend","backend"],a:"Frameworks : React.js, Angular, Node.js, Express.js, Spring Boot, Symfony, Laravel, ASP.NET Core, FastAPI, Django et Django REST Framework."},
+{k:["base","donnees","sql","postgresql","mysql","mongodb","sqlite"],a:"Bases de données : PostgreSQL, MySQL, SQL Server, MongoDB, SQLite, SQL, PL/SQL et NoSQL. Elle utilise aussi Power BI pour la visualisation."},
+{k:["devops","docker","ci","cd","github actions","gitlab","linux"],a:"Côté DevOps et outils : Docker, GitLab CI, GitHub Actions, Linux, VMware Workstation, Cisco Packet Tracer et n8n pour les automatisations."},
+{k:["formation","etude","etudes","ecole","universite","diplome","tekup","tek-up","iset"],a:"Nouha est en ingénierie en génie logiciel à TEK-UP University (2024–aujourd'hui). Avant : licence appliquée en technologies de l'informatique (DSI) à l'ISET (2021–2024) et baccalauréat en sciences expérimentales (2020–2021)."},
+{k:["langue","langues","anglais","francais","arabe"],a:"Langues : arabe (langue maternelle), français (B2) et anglais (C1)."},
+{k:["contact","contacter","email","mail","telephone","joindre","ou","habite","tunis"],a:"Nouha est basée à Tunis (Aouina). Email : nouhakhuildi5@gmail.com. Vous pouvez aussi utiliser le formulaire plus bas sur cette page."},
+{k:["competence","competences","skills","technologies","stack","maitrise"],a:"Compétences clés : tests automatisés (Playwright, pytest, Locust), IA et LLM (CrewAI, TensorFlow/Keras), développement web (React, FastAPI, Django, Node.js), bases de données (PostgreSQL, MySQL, MongoDB) et DevOps (Docker, CI). Demandez-moi un domaine précis pour plus de détails."}];
+const SK=[[["react","front","angular","interface","ui"],"développement front-end avec React.js et Angular"],[["python","fastapi","django","backend","back-end","api","node"],"développement back-end avec Python (FastAPI, Django REST) et Node.js"],[["test","qa","qualite","playwright","selenium","pytest","automatis","e2e"],"tests automatisés : Playwright, pytest, Postman/Newman, Locust, OWASP ZAP, SonarQube, avec la plateforme NeoQalyx comme réalisation concrète"],[["ia","intelligence","llm","machine","deep","genai","ml"],"IA et LLM : CrewAI, OpenRouter, TensorFlow/Keras, un modèle CNN-LSTM pour LogGuard AI"],[["docker","devops","ci","cd","pipeline","gitlab","github"],"DevOps : Docker, GitLab CI et GitHub Actions"],[["sql","donnee","data","postgres","mysql","mongo","bi"],"bases de données : PostgreSQL, MySQL, MongoDB, SQL Server, et Power BI"],[["java","spring","php","laravel","symfony",".net","c#"],"Java/Spring Boot, PHP (Laravel, Symfony) et ASP.NET Core"]];
+function pitch(t){const q=n(t),m=SK.filter(s=>s[0].some(k=>q.includes(k))).map(s=>"• "+s[1]);
+ return "Pitch sur mesure :\nNouha Khuildi, étudiante en 5e année d'ingénierie logicielle à TEK-UP, a déjà livré des plateformes web complètes avec IA et tests automatisés."+(m.length?"\nPar rapport à votre offre, elle apporte :\n"+m.join("\n"):"\nSon profil couvre le développement web, l'IA et la qualité logicielle.")+"\nElle a conçu NeoQalyx pendant son stage chez NeoSkuif Technologies. Contact : nouhakhuildi5@gmail.com"}
+function local(t){const q=n(t),w=q.split(/[^a-z0-9+#.-]+/);
+ if(t.length>160||(t.length>70&&/offre|poste|recherch|mission|profil|candidat/.test(q)))return pitch(t);
+ let best=null,bs=0;for(const e of KB){let s=0;for(const k of e.k){if(k.length<=3?w.includes(k):q.includes(k))s+=k.length>4?2:1}if(s>bs){bs=s;best=e}}
+ return best?best.a:"Je n'ai pas cette information. Essayez : expérience, projets, tests, IA, formation, langues ou contact. Vous pouvez aussi coller une offre d'emploi pour un pitch."}
+const log=$("log");
+function add(t,c){const p=document.createElement("p");p.textContent=t;if(c)p.className=c;log.append(p);log.scrollTop=log.scrollHeight;return p}
+async function ask(v){add(v,"me");const p=add("…");let a;
+ if(HOOK_PITCH){try{const r=await fetch(HOOK_PITCH,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:v})});a=(await r.json()).answer}catch(e){}}
+ if(!a){if(!RM)await sleep(600);a=local(v)}p.textContent=a;log.scrollTop=log.scrollHeight}
+["Son expérience ?","Ses projets ?","Compétences en tests ?","Compétences en IA ?","Comment la contacter ?"].forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>ask(t);$("chips").append(b)});
+$("cf").onsubmit=e=>{e.preventDefault();const q=$("q"),v=q.value.trim();if(!v)return;q.value="";ask(v)};
+$("mf").onsubmit=async e=>{e.preventDefault();const st=$("st");
  if(!HOOK_CONTACT){st.textContent="Formulaire non connecté : écrivez à nouhakhuildi5@gmail.com.";return}
  st.textContent="Envoi en cours…";
- try{const r=await fetch(HOOK_CONTACT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:nm.value,email:em.value,message:ms.value})});if(!r.ok)throw 0;st.textContent="Message envoyé. Vous recevrez une réponse par email.";e.target.reset()}catch{st.textContent="Échec de l'envoi. Réessayez ou écrivez directement par email."}};
+ try{const r=await fetch(HOOK_CONTACT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:$("nm").value,email:$("em").value,message:$("ms").value})});if(!r.ok)throw 0;st.textContent="Message envoyé. Vous recevrez une réponse par email.";e.target.reset()}catch(x){st.textContent="Échec de l'envoi. Réessayez ou écrivez directement par email."}};
 </script></body></html>
