@@ -1,0 +1,87 @@
+{
+ "name": "Assistant IA pitch",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "pitch",
+    "responseMode": "responseNode",
+    "options": {
+     "allowedOrigins": "*"
+    }
+   },
+   "name": "Webhook pitch",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "pitch"
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+    "sendQuery": true,
+    "queryParameters": {
+     "parameters": [
+      {
+       "name": "key",
+       "value": "={{$env.GEMINI_API_KEY}}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({system_instruction:{parts:[{text:'Tu es l'assistant de Nouha Khuildi, étudiante en 5e année d'ingénierie logicielle (TEK-UP). Stage NeoSkuif Technologies 06-08/2026. Projets : NeoQalyx (génération de tests IA + Playwright), ReleaseGuard AI, LogGuard AI (CNN-LSTM), RescuAI, gestion immobilière ISO 25010. Compétences : Python, JavaScript, TypeScript, React, FastAPI, Django, Playwright, pytest, Locust, CrewAI, Docker. Réponds en français, en 4 phrases max, sans inventer.'}]},contents:[{parts:[{text:$json.body.question}]}]}) }}"
+   },
+   "name": "Gemini pitch",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    240,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ {answer:$json.candidates[0].content.parts[0].text} }}",
+    "options": {}
+   },
+   "name": "Réponse answer",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    480,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook pitch": {
+   "main": [
+    [
+     {
+      "node": "Gemini pitch",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Gemini pitch": {
+   "main": [
+    [
+     {
+      "node": "Réponse answer",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {}
+}

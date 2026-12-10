@@ -1,0 +1,9 @@
+{
+  "name": "portfolio-nouha",
+  "private": true,
+  "scripts": {
+    "serve": "npx serve . -l 4173",
+    "test": "playwright test"
+  },
+  "devDependencies": { "@playwright/test": "^1.49.0" }
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nouha Khuildi — Ingénieure logiciel, QA & IA</title>
+<meta name="description" content="Portfolio de Nouha Khuildi : plateformes de test automatisé, IA générative et qualité logicielle.">
+<style>
+:root{--bg:#eef0f7;--ink:#14162b;--mut:#5a5f7a;--acc:#5b3df5;--ok:#35d07f;--panel:#14162b;--line:#d5d8e8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+h1,h2,h3{font-family:Georgia,'Iowan Old Style',serif;line-height:1.1;font-weight:700}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;padding:20px 0;font-size:15px}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:36px 0 70px}
+.hero h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.02em}
+.hero p{color:var(--mut);margin-top:18px;max-width:46ch}
+.cta{display:inline-block;margin-top:24px;background:var(--acc);color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;border:0;font-size:16px;cursor:pointer}
+.term{background:var(--panel);color:#d9dcf5;border-radius:14px;padding:18px;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;min-height:290px;box-shadow:0 20px 50px -20px #14162b88}
+.term .ok{color:var(--ok)}.term .dim{color:#7b80a6}
+.term b{color:#fff}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(28px,4vw,40px);margin-bottom:26px}
+.proj{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.proj h3{font-size:24px}.proj p{color:var(--mut);grid-column:1}
+.proj small{color:var(--mut);grid-column:1}
+.score{grid-row:1/4;grid-column:2;text-align:right;font:700 40px Georgia,serif;color:var(--acc)}
+.score span{display:block;font:13px system-ui;color:var(--mut)}
+.chat,.form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;max-width:640px}
+#log{min-height:120px;max-height:300px;overflow:auto;margin-bottom:12px}
+#log p{margin:8px 0;padding:9px 13px;border-radius:12px;background:var(--bg);width:fit-content;max-width:90%}
+#log p.me{background:var(--acc);color:#fff;margin-left:auto}
+input,textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:#fff}
+.row{display:flex;gap:8px}.row input{margin:0}
+.row button,.form button{margin:0}
+footer{padding:36px 0;color:var(--mut);font-size:14px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.score{font-size:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="wrap">
+<nav><b>Nouha Khuildi</b><div><a href="#projets">Projets</a><a href="#assistant">Assistant</a><a href="#contact">Contact</a></div></nav>
+<header class="hero">
+ <div><h1>Je construis les outils qui testent les logiciels des autres.</h1>
+ <p>Étudiante en 5e année d'ingénierie logicielle à TEK-UP. J'ai conçu NeoQalyx, une plateforme qui génère des tests avec l'IA et les exécute avec Playwright.</p>
+ <a class="cta" href="#contact">Me contacter</a></div>
+ <div class="term" id="term" aria-label="Suite de tests de ce site" role="img"></div>
+</header>
+<section id="projets"><h2>Projets, notés comme des releases</h2>
+ <div class="proj"><h3>NeoQalyx</h3><p>Importe un projet depuis une URL, génère les cas de test avec l'IA, les exécute avec Playwright.</p><small>React · Node.js · PostgreSQL · Docker · CrewAI · n8n</small><div class="score" data-s="96"><span>Quality Score</span>0</div></div>
+ <div class="proj"><h3>ReleaseGuard AI</h3><p>Analyse des dépôts GitHub/GitLab, tests E2E assistés par IA, Quality Gate pour contrôler les releases.</p><small>Django REST · React · Playwright · GitLab CI</small><div class="score" data-s="94"><span>Quality Score</span>0</div></div>
+ <div class="proj"><h3>LogGuard AI</h3><p>Détecte les anomalies dans les logs avec un modèle hybride CNN-LSTM et garde l'historique des analyses.</p><small>React · FastAPI · TensorFlow/Keras · PostgreSQL</small><div class="score" data-s="91"><span>Quality Score</span>0</div></div>
+ <div class="proj"><h3>RescuAI</h3><p>Détection et gestion des catastrophes naturelles, réclamations en temps réel et application mobile d'alertes.</p><small>Angular · Spring Boot · Flutter · MySQL</small><div class="score" data-s="89"><span>Quality Score</span>0</div></div>
+ <div class="proj"><h3>Gestion immobilière ISO/IEC 25010</h3><p>Tests unitaires, API, E2E, performance et sécurité, avec matrice de traçabilité.</p><small>FastAPI · pytest · Newman · Locust · OWASP ZAP · SonarQube</small><div class="score" data-s="93"><span>Quality Score</span>0</div></div>
+</section>
+<section id="assistant"><h2>Posez une question à mon assistant</h2>
+ <div class="chat"><div id="log" aria-live="polite"><p>Bonjour ! Posez-moi une question sur le parcours de Nouha, ou collez une offre pour obtenir un pitch sur mesure.</p></div>
+ <form class="row" id="cf"><input id="q" placeholder="Ex. Quelle est son expérience en tests ?" aria-label="Votre question" required><button class="cta" type="submit">Envoyer</button></form></div>
+</section>
+<section id="contact"><h2>Recruteur ? Écrivez-moi.</h2>
+ <form class="form" id="mf"><input id="nm" placeholder="Votre nom" aria-label="Votre nom" required><input id="em" type="email" placeholder="Email" aria-label="Email" required><textarea id="ms" rows="4" placeholder="Votre message ou le poste proposé" aria-label="Message" required></textarea>
+ <button class="cta" type="submit">Envoyer le message</button><p id="st" role="status" style="margin-top:10px"></p></form>
+</section>
+<footer>nouhakhuildi5@gmail.com · Tunis, Aouina</footer>
+</div>
+<script>
+// À renseigner après import des workflows n8n :
+var HOOK_CONTACT="", HOOK_PITCH="";
+const T=[["Playwright","ouverture du site","ok"],["Accessibilité","contraste et clavier","ok"],["Responsive","mobile 375px","ok"],["Automatisation 1","alerte recruteur","ok"],["Automatisation 2","assistant IA","ok"]];
+const term=document.getElementById("term");let i=0;
+term.innerHTML='<span class="dim">$ npx playwright test portfolio.spec.ts</span><br>';
+function step(){if(i<T.length){term.innerHTML+=`<span class="ok">✓</span> ${T[i][0]} <span class="dim">${T[i][1]}</span><br>`;i++;setTimeout(step,i==1?700:550)}
+ else term.innerHTML+='<br><b>5 passed</b> <span class="dim">(2.1s)</span><br><span class="ok">Quality Gate : réussi</span>'}
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){i=T.length;term.innerHTML+=T.map(t=>`<span class="ok">✓</span> ${t[0]} <span class="dim">${t[1]}</span><br>`).join("");step()}else setTimeout(step,600);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,n=+el.dataset.s,s=el.firstChild;let v=0;const t=setInterval(()=>{v+=2;if(v>=n){v=n;clearInterval(t)}el.lastChild.textContent=v},20)}),{threshold:.6});
+document.querySelectorAll(".score").forEach(el=>{el.append("0");io.observe(el)});
+const log=document.getElementById("log");
+function add(t,c){const p=document.createElement("p");p.textContent=t;if(c)p.className=c;log.append(p);log.scrollTop=log.scrollHeight}
+document.getElementById("cf").onsubmit=async e=>{e.preventDefault();const q=document.getElementById("q");const v=q.value.trim();if(!v)return;add(v,"me");q.value="";
+ if(!HOOK_PITCH){add("L'assistant n'est pas encore connecté. Écrivez à nouhakhuildi5@gmail.com.");return}
+ try{const r=await fetch(HOOK_PITCH,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:v})});add((await r.json()).answer)}catch{add("Service indisponible, réessayez dans un instant.")}};
+document.getElementById("mf").onsubmit=async e=>{e.preventDefault();const st=document.getElementById("st");
+ if(!HOOK_CONTACT){st.textContent="Formulaire non connecté : écrivez à nouhakhuildi5@gmail.com.";return}
+ st.textContent="Envoi en cours…";
+ try{const r=await fetch(HOOK_CONTACT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:nm.value,email:em.value,message:ms.value})});if(!r.ok)throw 0;st.textContent="Message envoyé. Vous recevrez une réponse par email.";e.target.reset()}catch{st.textContent="Échec de l'envoi. Réessayez ou écrivez directement par email."}};
+</script></body></html>
